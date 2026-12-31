@@ -34,11 +34,12 @@ jobs:
           set -euo pipefail
           rm -rf _site
           mkdir -p _site
-          rsync -a ./ _site/ \
-            --exclude '.git/' \
-            --exclude '.github/' \
-            --exclude '_site/' \
-            --exclude 'node_modules/'
+          # Publish only the teaser and independent existing projects.
+          cp index.html 404.html logo.png .nojekyll _site/
+          for page in apply.html terms.html 860271.html analytics.html; do
+            cp "$page" _site/
+          done
+          cp -a investment-hq/ investment-hq-reset/ little-hero/ _site/
           printf '%s\n' 'darbpath.com' > _site/CNAME
           test -f _site/index.html
           test "$(cat _site/CNAME)" = "darbpath.com"
